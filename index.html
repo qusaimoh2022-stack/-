@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام الاستعلام عن المساعدات - مسجد الياسين 2026</title>
+  <title>نظام الاستعلام وترشيح المساعدات - مسجد الياسين 2026</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -32,74 +32,74 @@
       min-height: 100vh;
       padding: 20px 14px 40px;
     }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
+    header h1 { font-size: 1.55rem; color: var(--primary); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
-    header {
-      text-align: center;
-      margin-bottom: 22px;
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    header h1 {
-      font-size: 1.55rem;
-      color: var(--primary);
-      margin-bottom: 6px;
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 14px;
       text-align: center;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .stat-label {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .stat-value {
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .search-card {
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    .search-row {
-      display: flex;
-      gap: 10px;
-    }
-    .search-row input {
-      flex: 1;
-      padding: 12px 14px;
-      font-size: 1rem;
+    .search-row { display: flex; gap: 10px; }
+    input, select {
+      padding: 10px 12px;
+      font-size: 0.95rem;
       border: 1.5px solid var(--border);
       border-radius: 8px;
       outline: none;
-      transition: border-color 0.2s;
+      background: #fff;
     }
-    .search-row input:focus {
-      border-color: var(--primary);
-    }
-    .search-row button {
-      padding: 12px 24px;
-      font-size: 1rem;
+    input:focus, select:focus { border-color: var(--primary); }
+    .search-row input { flex: 1; }
+
+    .btn {
+      padding: 10px 18px;
+      font-size: 0.95rem;
       font-weight: 600;
       background: var(--primary);
       color: #fff;
@@ -108,16 +108,46 @@
       cursor: pointer;
       transition: background 0.2s;
     }
-    .search-row button:hover {
-      background: var(--primary-dark);
-    }
-    .result-box {
-      display: none;
-      background: var(--card);
+    .btn:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      padding: 8px 14px;
+      font-size: 0.88rem;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .nom-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
     .person-header {
       display: flex;
@@ -129,74 +159,49 @@
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
-    .person-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-    .person-meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-    .actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-secondary {
-      padding: 7px 12px;
-      font-size: 0.85rem;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      border-radius: 8px;
-      cursor: pointer;
-    }
+    .person-name { font-size: 1.2rem; font-weight: 700; }
+    .person-meta { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
     .badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
     .badge-success { background: var(--success-bg); color: var(--success); }
     .badge-warn { background: var(--warn-bg); color: var(--warn); }
     .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td {
-      padding: 10px 12px;
+      padding: 9px 10px;
       text-align: right;
       border-bottom: 1px solid var(--border);
     }
-    th {
-      background: #f8fafc;
-      color: var(--muted);
-      font-weight: 600;
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    .empty-msg { text-align: center; padding: 18px 10px; color: var(--muted); }
+    .toast {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
     }
-    .empty-msg {
-      text-align: center;
-      padding: 20px 10px;
-      color: var(--muted);
-    }
-    footer {
-      text-align: center;
-      margin-top: 28px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    @media (max-width: 520px) {
+    .toast.ok { display: block; background: var(--success-bg); color: var(--success); }
+    .toast.err { display: block; background: var(--danger-bg); color: var(--danger); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    footer { text-align: center; margin-top: 26px; font-size: 0.82rem; color: var(--muted); }
+
+    @media (max-width: 600px) {
       .search-row { flex-direction: column; }
-      .stats-grid { gap: 10px; }
-      .stat-value { font-size: 1.55rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
     }
     @media print {
       body { background: #fff; padding: 0; }
-      .search-card, .actions, footer { display: none; }
+      .tabs, .search-card, .toolbar, footer { display: none; }
     }
   </style>
 </head>
@@ -216,82 +221,135 @@
         <div class="stat-label">عدد المستفيدين (سجلات)</div>
         <div class="stat-value" id="totalBenefits">404</div>
       </div>
-    </section>
-
-    <section class="search-card">
-      <div class="search-row">
-        <input type="text" id="idInput" placeholder="أدخل رقم الهوية للاستعلام..." inputmode="numeric" />
-        <button id="searchBtn" type="button" onclick="searchById()">استعلام</button>
+      <div class="stat-card">
+        <div class="stat-label">المرشحون المحفوظون</div>
+        <div class="stat-value" id="totalNominated">0</div>
       </div>
     </section>
 
-    <section class="result-box" id="resultBox"></section>
+    <nav class="tabs">
+      <button class="tab-btn active" type="button" onclick="switchTab('search', this)">استعلام برقم الهوية</button>
+      <button class="tab-btn" type="button" onclick="switchTab('nominate', this)">ترشيح أسماء للاستفادة</button>
+      <button class="tab-btn" type="button" onclick="switchTab('saved', this)">سجل الترشيحات</button>
+    </nav>
+
+    <!-- تبويب الاستعلام -->
+    <div id="tab-search" class="tab-panel active">
+      <section class="card search-card">
+        <div class="search-row">
+          <input type="text" id="idInput" placeholder="أدخل رقم الهوية للاستعلام..." inputmode="numeric" />
+          <button class="btn" type="button" onclick="searchById()">استعلام</button>
+        </div>
+      </section>
+      <section class="card" id="resultBox" style="display:none;"></section>
+    </div>
+
+    <!-- تبويب الترشيح التفاعلي -->
+    <div id="tab-nominate" class="tab-panel">
+      <section class="card">
+        <h3 style="margin-bottom:12px;color:var(--primary);">تصفية الأسماء للترشيح</h3>
+        <div class="filters-grid">
+          <input type="text" id="fltText" placeholder="بحث بالاسم أو الهوية..." oninput="renderNomTable()" />
+          <select id="fltArea" onchange="renderNomTable()">
+            <option value="">كل المناطق</option>
+          </select>
+          <select id="fltStatus" onchange="renderNomTable()">
+            <option value="">كل الحالات</option>
+            <option value="متزوج">متزوج</option>
+            <option value="أرمل">أرمل / أرملة</option>
+            <option value="أعزب">أعزب</option>
+          </select>
+          <input type="number" id="fltMinFamily" min="0" placeholder="الحد الأدنى للأفراد" oninput="renderNomTable()" />
+          <input type="number" id="fltMaxBenefits" min="0" placeholder="أقصى عدد استفادات" oninput="renderNomTable()" />
+        </div>
+
+        <h3 style="margin:12px 0 8px;color:var(--primary);">بيانات دفعة الترشيح</h3>
+        <div class="nom-form">
+          <input type="text" id="nomType" placeholder="نوع المساعدة (مثال: طرد غذائي)" />
+          <input type="text" id="nomOrg" placeholder="الجهة (مثال: لجنة الإغاثة)" />
+          <input type="date" id="nomDate" />
+          <input type="text" id="nomNote" placeholder="ملاحظة (اختياري)" />
+        </div>
+
+        <div class="toolbar">
+          <div>
+            <button class="btn-secondary" type="button" onclick="toggleSelectAll(true)">تحديد الظاهر</button>
+            <button class="btn-secondary" type="button" onclick="toggleSelectAll(false)">إلغاء التحديد</button>
+            <span id="selectedCount" style="margin-right:8px;font-weight:600;color:var(--primary);">المحدد: 0</span>
+          </div>
+          <button class="btn" type="button" onclick="submitNominations()">حفظ الترشيح</button>
+        </div>
+
+        <div id="nomToast" class="toast"></div>
+
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>اختيار</th>
+                <th>رقم الهوية</th>
+                <th>الاسم</th>
+                <th>الحالة</th>
+                <th>الأفراد</th>
+                <th>المنطقة</th>
+                <th>الاستفادات السابقة</th>
+              </tr>
+            </thead>
+            <tbody id="nomTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- تبويب سجل الترشيحات -->
+    <div id="tab-saved" class="tab-panel">
+      <section class="card">
+        <div class="toolbar">
+          <h3 style="color:var(--primary);">الأسماء المرشحة المحفوظة</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-secondary" type="button" onclick="exportCSV()">تصدير Excel (CSV)</button>
+            <button class="btn-secondary btn-danger" type="button" onclick="clearNominations()">مسح السجل المحلي</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الهوية</th>
+                <th>الاسم</th>
+                <th>الجوال</th>
+                <th>نوع المساعدة</th>
+                <th>الجهة</th>
+                <th>التاريخ</th>
+                <th>ملاحظة</th>
+                <th>حذف</th>
+              </tr>
+            </thead>
+            <tbody id="savedTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
 
     <footer>لجنة الاغاثة</footer>
   </div>
 
   <script>
-    // اختياري: ضع رابط ملف JSON أو Google Apps Script لتحديث البيانات دون تعديل HTML
+    // اختياري: ضع رابط ملف JSON لتحديث البيانات دون تعديل HTML
     const DATA_URL = "";
+    // اختياري: ضع رابط Google Apps Script لحفظ الترشيحات مباشرة في Google Sheets
+    const APPS_SCRIPT_URL = "";
 
+    const STORAGE_KEY = "yaseen_nominations_2026";
+
+    // الصق هنا كامل كائن RECORDS من ملفك الأصلي
     const RECORDS = {
       "900751843":{"name":"حمدي محمد أحمد ابوشرخ","family_size":"7","status":"متزوج","phone":"0597064133","area":"خان يونس","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"خان يونس"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"},{"type":"مساعدة مالية 200ش","org":"مبادر طرف فتحي","nom_date":"2026-06-10","rec_date":"2026-07-10","location":"محفظة بنكية"}]},
-      "931514202":{"name":"رندة صالح يوسف ريحان","family_size":"7","status":"متزوج","phone":"0592478299","area":"دير البلح","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"دير البلح"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "955786140":{"name":"محمد أحمد عيد الأشقر","family_size":"6","status":"متزوج","phone":"599510610","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"مدينة غزة"},{"type":"8 علب لحمة قطع","org":"مؤسسة الخير","nom_date":"2026-11-07","rec_date":"2026-11-12","location":"مخزن عفانة النفق"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"},{"type":"مساعدة مالية 150ش","org":"المحلية","nom_date":"16-12-2026","rec_date":"17-12-2026","location":"مخيم الزهراء"},{"type":"قسيمة شرائية 120ش","org":"الكرم الخيري","nom_date":"28-9-2026","rec_date":"29-9-2026","location":"محلات أبو قمر الأمن العام"}]},
-      "802305359":{"name":"بلال كمال سلمان ابو غبيط","family_size":"5","status":"متزوج","phone":"0592666978","area":"النصيرات","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"النصيرات"},{"type":"8 علب لحمة قطع","org":"مؤسسة الخير","nom_date":"2026-11-07","rec_date":"2026-11-12","location":"مخزن عفانة النفق"},{"type":"خيمة تركية 4*4","org":"مؤسسة الخير","nom_date":"2026-11-09","rec_date":"2026-11-12","location":"بركس عفانة النفق"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "916805948":{"name":"حسين حسن ابراهيم لبد","family_size":"5","status":"متزوج","phone":"0599453355","area":"النصيرات","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"النصيرات"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "901658914":{"name":"رامز حمدي حسين سلامة","family_size":"5","status":"متزوج","phone":"0599799049","area":"الزوايدة","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"الزوايدة"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "802644658":{"name":"عبد الهادي ابراهيم موسي الدبس","family_size":"5","status":"متزوج","phone":"599566645","area":"النصيرات","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"النصيرات"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "907866743":{"name":"فايز عبد الغني حسن أبو حبل","family_size":"4","status":"متزوج","phone":"0598334806","area":"الزوايدة","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"الزوايدة"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "802431452":{"name":"يوسف زهير عبد الفتاح حلاوه","family_size":"4","status":"متزوج","phone":"0597797325","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"مدينة غزة"},{"type":"كسوة بقيمة 80 شيكل","org":"إعاثة المحلية","nom_date":"2026-09-22","rec_date":"2026-09-22","location":""},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]},
-      "405432386":{"name":"أحمد سعيد عيد الاشقر","family_size":"4","status":"متزوج","phone":"598223019","area":"مدينة غزة","in_census":true,"benefits":[{"type":"باكتين بامبز وعلبتين حليب","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-03-08","location":"مدينة غزة"},{"type":"8 علب لحمة قطع","org":"مؤسسة الخير","nom_date":"2026-11-07","rec_date":"2026-11-12","location":"مخزن عفانة النفق"},{"type":"باكتين بامبز وعلبتين حليب","org":"الوفاق","nom_date":"2026-08-02","rec_date":"2026-08-03","location":"مخزن المحبة الصفطاوي"},{"type":"ترشيح لاستفادة من علب لحمة","org":"المحلية","nom_date":"2026-01-06","rec_date":"غير معلوم","location":"غير معلوم حالة الاستلام"}]},
-      "803380856":{"name":"بلال يوسف علي الطناني","family_size":"4","status":"متزوج","phone":"597232770","area":"مدينة غزة","in_census":true,"benefits":[{"type":"باكتين بامبز وعلبتين حليب","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-03-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"},{"type":"باكتين بامبز وعلبتين حليب","org":"الوفاق","nom_date":"2026-08-02","rec_date":"2026-08-03","location":"مخزن المحبة الصفطاوي"}]},
-      "407360627":{"name":"إسلام جبر محسن العجرمي","family_size":"3","status":"متزوج","phone":"0597025853","area":"مدينة غزة","in_census":true,"benefits":[{"type":"باكتين بامبز وعلبتين حليب","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-03-08","location":"مدينة غزة"},{"type":"باكتين بامبز وعلبتين حليب","org":"الوفاق","nom_date":"2026-08-02","rec_date":"2026-08-03","location":"مخزن المحبة الصفطاوي"}]},
-      "400944203":{"name":"أحمد رباح محمد البرعي","family_size":"3","status":"متزوج","phone":"0592610517","area":"مدينة غزة","in_census":true,"benefits":[{"type":"باكتين بامبز وعلبتين حليب","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-03-08","location":"مدينة غزة"},{"type":"باكتين بامبز وعلبتين حليب","org":"الوفاق","nom_date":"2026-08-02","rec_date":"2026-08-03","location":"مخزن المحبة الصفطاوي"}]},
-      "901619635":{"name":"تركية عبدالقادر مبارك أبو سيدو","family_size":"2","status":"أرملة","phone":"599329709","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية 100 شيكل","org":"كشف الحصر 2026","nom_date":"2026-02-09","rec_date":"2026-03-09","location":"مدينة غزة"},{"type":"قسيمة شرائية 100 شيكل","org":"سند الخيرية","nom_date":"2026-09-02","rec_date":"2026-09-03","location":"تاج مول شارع الثورة"}]},
-      "801397514":{"name":"عمار اسماعيل محمد السلي","family_size":"6","status":"متزوج","phone":"592991767","area":"مدينة غزة","in_census":true,"benefits":[{"type":"4 علب لحمة وقربتين","org":"كشف الحصر 2026","nom_date":"2026-04-08","rec_date":"2026-04-08","location":"مدينة غزة"},{"type":"4 علب لحمة وقربتين","org":"الخير","nom_date":"2026-08-02","rec_date":"2026-08-04","location":"مخزن المحبة الصفطاوي"}]},
-      "802405886":{"name":"يوسف عبدالحي يونس أبوشمالة","family_size":"6","status":"متزوج","phone":"0599099692","area":"مدينة غزة","in_census":true,"benefits":[{"type":"4 علب لحمة وقربتين","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-04-08","location":"مدينة غزة"},{"type":"4 علب لحمة وقربتين","org":"الخير","nom_date":"2026-08-02","rec_date":"2026-08-04","location":"مخزن المحبة الصفطاوي"}]},
-      "401776687":{"name":"محمد سالم عطية المدهون","family_size":"3","status":"متزوج","phone":"598056633","area":"مدينة غزة","in_census":true,"benefits":[{"type":"4 علب لحمة وقربتين","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-04-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"},{"type":"4 علب لحمة وقربتين","org":"الخير","nom_date":"2026-08-02","rec_date":"2026-08-04","location":"مخزن المحبة الصفطاوي"}]},
-      "900897166":{"name":"مازن محمد محسن العجرمي","family_size":"8","status":"متزوج","phone":"599746344","area":"شمال غزة","in_census":true,"benefits":[{"type":"طرد خضار وفواكه 300 شيكل ( خاص بالفشل الكلوي وبعض المرضى )","org":"كشف الحصر 2026","nom_date":"2026-08-06","rec_date":"2026-08-08","location":"شمال غزة"},{"type":"طرد خضار وفواكه 300 شيكل ( خاص بالفشل الكلوي وبعض المرضى )","org":"الوفاق","nom_date":"2026-08-06","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"},{"type":"300","org":"مشروع سند","nom_date":"12026","rec_date":"8\\4\\2026","location":"المحفظة البنكية"}]},
-      "969959733":{"name":"اسامه وحيد محمد البرعي","family_size":"6","status":"متزوج","phone":"0599193192","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "801459165":{"name":"رجب توفيق رجب أبونصر","family_size":"6","status":"متزوج","phone":"599782341","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"حقيبة مدرسية+ قرطاسية بقيمة 100 شيكل","org":"الكرم الخيري","nom_date":"2026-09-20","rec_date":"2026-09-20","location":""},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "802127993":{"name":"زكي هاني ابراهيم ابوسيف","family_size":"6","status":"متزوج","phone":"0598768550","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "802665851":{"name":"أحمد يوسف علي الطناني","family_size":"5","status":"متزوج","phone":"597103910","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "803322098":{"name":"عبدالله غسان ابراهيم جراد","family_size":"5","status":"متزوج","phone":"0597241686","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "804531515":{"name":"محمود إبراهيم حسن لبد","family_size":"5","status":"متزوج","phone":"0567335935","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"8 علب لحمة قطع","org":"مؤسسة الخير","nom_date":"2026-11-07","rec_date":"2026-11-12","location":"مخزن عفانة النفق"},{"type":"حقيبة مدرسية+ قرطاسية بقيمة 100 شيكل","org":"الكرم الخيري","nom_date":"2026-09-20","rec_date":"2026-09-20","location":""},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "964875199":{"name":"زاهر رجب جمعه ابو نصر","family_size":"4","status":"متزوج","phone":"599301987","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "800763898":{"name":"عيد سعيد عيد الأشقر","family_size":"3","status":"متزوج","phone":"593353560","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد صحي بسيط","org":"كشف الحصر 2026","nom_date":"2026-02-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"طرد صحي بسيط","org":"اليونسيف","nom_date":"2026-08-02","rec_date":"2026-08-08","location":"مخزن المحبة الصفطاوي"}]},
-      "900863283":{"name":"جابر عودة سلامة ولايدة","family_size":"8","status":"متزوج","phone":"0598558333","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية 300 شيكل","org":"كشف الحصر 2026","nom_date":"2026-06-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"قسيمة شرائية 300 شيكل","org":"سلام","nom_date":"2026-09-22","rec_date":"2026-09-23","location":"مول نستو غزة النصر"},{"type":"حقيبة مدرسية+ قرطاسية بقيمة 100 شيكل","org":"الكرم الخيري","nom_date":"2026-09-20","rec_date":"2026-09-20","location":""}]},
-      "900154865":{"name":"خالد محمود خليل أبو زاهر","family_size":"8","status":"متزوج","phone":"592865881","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية 300 شيكل","org":"كشف الحصر 2026","nom_date":"2026-06-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"قسيمة شرائية 300 شيكل","org":"سلام","nom_date":"2026-09-22","rec_date":"2026-09-23","location":"مول نستو غزة النصر"}]},
-      "910746791":{"name":"سعيد عبدالحي محمد ابو زايدة","family_size":"7","status":"متزوج","phone":"0599773158","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية 300 شيكل","org":"كشف الحصر 2026","nom_date":"2026-06-08","rec_date":"2026-08-08","location":"مدينة غزة"},{"type":"قسيمة شرائية 300 شيكل","org":"سلام","nom_date":"2026-09-22","rec_date":"2026-09-23","location":"مول نستو غزة النصر"}]},
-      "400181863":{"name":"عماد اسماعيل محمد حمدونة","family_size":"5","status":"متزوج","phone":"598140671","area":"مدينة غزة","in_census":true,"benefits":[{"type":"سلة خضار 125 شيكل","org":"كشف الحصر 2026","nom_date":"2026-08-07","rec_date":"2026-09-07","location":"مدينة غزة"},{"type":"سلة خضار 125 شيكل","org":"الرحمة والاحسان","nom_date":"2026-07-08","rec_date":"2026-07-08","location":"مطبخ الطيبات عند العائلة المقدسة"}]},
-      "803728393":{"name":"هيثم محمود حسن الضابوس","family_size":"5","status":"متزوج","phone":"592489373","area":"شمال غزة","in_census":true,"benefits":[{"type":"سلة خضار 150 شيكل","org":"كشف الحصر 2026","nom_date":"2026-09-07","rec_date":"2026-09-07","location":"شمال غزة"},{"type":"سلة خضار 150 شيكل","org":"سلام","nom_date":"2026-07-09","rec_date":"2026-07-09","location":"مخزن بيت لاهيا مقابل مدرسة تل الزعتر"}]},
-      "802303321":{"name":"فتحي شوقي محسن العجرمي","family_size":"6","status":"متزوج","phone":"599237577","area":"النصيرات","in_census":true,"benefits":[{"type":"طرد أدوات منزلية 250 شيكل","org":"كشف الحصر 2026","nom_date":"2026-12-08","rec_date":"13/08/2026","location":"النصيرات"},{"type":"طرد أدوات منزلية 250 شيكل","org":"سبيلي","nom_date":"2026-08-12","rec_date":"2026-08-13","location":"مخزن المحبة الصفطاوي"},{"type":"قسيمة شرائية 120ش","org":"الكرم الخيري","nom_date":"2026-09-28","rec_date":"2026-09-29","location":"محلات أبو قمر الأمن العام"}]},
-      "903612703":{"name":"تيسير طلال عوض زيادة","family_size":"9","status":"متزوج","phone":"599830879","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي 50 دولار","org":"كشف الحصر 2026","nom_date":"2026-09-12","rec_date":"15/09/2026","location":"مدينة غزة"},{"type":"قسيمة شرائية 200 شيكل","org":"مؤسسة عطاء الخير","nom_date":"2026-11-14","rec_date":"2026-11-10","location":"تاج مول"},{"type":"طرد غذائي 50 دولار","org":"مؤسسة الخير","nom_date":"2026-09-12","rec_date":"2026-09-15","location":"مخزن عفانة"}]},
-      "900864976":{"name":"خالد خالد حسن ابو شحادة","family_size":"9","status":"متزوج","phone":"0592525691","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي 50 دولار","org":"كشف الحصر 2026","nom_date":"2026-09-12","rec_date":"15/09/2026","location":"مدينة غزة"},{"type":"قسيمة شرائية 200 شيكل","org":"مؤسسة عطاء الخير","nom_date":"2026-11-14","rec_date":"2026-11-10","location":"تاج مول"},{"type":"طرد غذائي 50 دولار","org":"مؤسسة الخير","nom_date":"2026-09-12","rec_date":"2026-09-15","location":"مخزن عفانة"}]},
-      "900289760":{"name":"محمد ابراهيم محمد بوادي","family_size":"9","status":"متزوج","phone":"0594666049","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي 50 دولار","org":"كشف الحصر 2026","nom_date":"2026-09-12","rec_date":"15/09/2026","location":"مدينة غزة"},{"type":"8 علب لحمة قطع","org":"مؤسسة الخير","nom_date":"2026-11-07","rec_date":"2026-11-12","location":"مخزن عفانة النفق"},{"type":"قسيمة شرائية 200 شيكل","org":"مؤسسة عطاء الخير","nom_date":"2026-11-14","rec_date":"2026-11-10","location":"تاج مول"},{"type":"حقيبة مدرسية+ قرطاسية بقيمة 100 شيكل","org":"الكرم الخيري","nom_date":"2026-09-20","rec_date":"2026-09-20","location":""},{"type":"طرد غذائي 50 دولار","org":"مؤسسة الخير","nom_date":"2026-09-12","rec_date":"2026-09-15","location":"مخزن عفانة"}]},
-      "910832641":{"name":"محمود ربحي جبر تايه","family_size":"9","status":"متزوج","phone":"0599775919","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي 50 دولار","org":"كشف الحصر 2026","nom_date":"2026-09-12","rec_date":"15/09/2026","location":"مدينة غزة"},{"type":"طرد غذائي 50 دولار","org":"مؤسسة الخير","nom_date":"2026-09-12","rec_date":"2026-09-15","location":"مخزن عفانة"}]},
-      "803506898":{"name":"محمد مصطفى محمد السلي","family_size":"6","status":"متزوج","phone":"598244065","area":"الزوايدة","in_census":true,"benefits":[{"type":"طرد غذائي 50 دولار","org":"كشف الحصر 2026","nom_date":"2026-09-12","rec_date":"15/09/2026","location":"الزوايدة"},{"type":"طرد غذائي 50 دولار","org":"مؤسسة الخير","nom_date":"2026-09-12","rec_date":"2026-09-15","location":"مخزن عفانة"}]},
-      "950298562":{"name":"ناهض مصطفى عبد الهادي شلايل","family_size":"6","status":"متزوج","phone":"599463180","area":"النصيرات","in_census":true,"benefits":[{"type":"طرد غذائي 50 دولار","org":"كشف الحصر 2026","nom_date":"2026-09-12","rec_date":"15/09/2026","location":"النصيرات"},{"type":"طرد غذائي 50 دولار","org":"مؤسسة الخير","nom_date":"2026-09-12","rec_date":"2026-09-15","location":"مخزن عفانة"}]},
-      "803449230":{"name":"جمعة رجب جمعة ابو نصر","family_size":"5","status":"متزوج","phone":"597965065","area":"شمال غزة","in_census":true,"benefits":[{"type":"سلة خضار","org":"كشف الحصر 2026","nom_date":"17/07/2026","rec_date":"17/07/2026","location":"شمال غزة"},{"type":"سلة خضار","org":"أبو صُبح","nom_date":"2026-07-17","rec_date":"2026-07-17","location":"ميداني في المخيم"},{"type":"طرد خضار","org":"الحملة الأردنية","nom_date":"2026-06-06","rec_date":"2026-06-06","location":"مخزن المحبة"}]},
-      "903320224":{"name":"عوض حسين عبدالله الحاج أحمد","family_size":"8","status":"متزوج","phone":"599614358","area":"النصيرات","in_census":true,"benefits":[{"type":"كسوة أطفال 250 شيكل","org":"كشف الحصر 2026","nom_date":"19/07/2026","rec_date":"21/07/2026","location":"النصيرات"},{"type":"كسوة أطفال 250 شيكل","org":"سبيلي","nom_date":"2026-07-19","rec_date":"2026-07-21","location":"محل بيبي فيس"}]},
-      "925830911":{"name":"فاطمه عيسى أحمد عبيد","family_size":"1","status":"أعزب","phone":"0599875844","area":"مدينة غزة","in_census":true,"benefits":[{"type":"نقدي 200 شيكل مرضى السرطان والكلى","org":"كشف الحصر 2026","nom_date":"19/08/2026","rec_date":"22/08/2026","location":"مدينة غزة"},{"type":"نقدي 200 شيكل مرضى السرطان والكلى","org":"سواعد الخير أخوات","nom_date":"2026-08-19","rec_date":"2026-08-22","location":"مخزن المحبة الصفطاوي"}]},
-      "906733076":{"name":"مازن نبيل محمد محمود","family_size":"7","status":"متزوج","phone":"599929481","area":"مدينة غزة","in_census":true,"benefits":[{"type":"مساعدة نقدية 200 شيكل","org":"كشف الحصر 2026","nom_date":"20/07/2026","rec_date":"23/07/2026","location":"مدينة غزة"},{"type":"حقيبة مدرسية+ قرطاسية بقيمة 100 شيكل","org":"الكرم الخيري","nom_date":"2026-09-20","rec_date":"2026-09-20","location":""},{"type":"مساعدة نقدية 200 شيكل","org":"الرحمة والإحسان","nom_date":"2026-07-20","rec_date":"2026-07-23","location":"عمارة جاد غرفة 401"}]},
-      "912283777":{"name":"نعيم محمود محمد البرعي","family_size":"7","status":"متزوج","phone":"597103995","area":"مدينة غزة","in_census":true,"benefits":[{"type":"مساعدة نقدية 200 شيكل","org":"كشف الحصر 2026","nom_date":"20/07/2026","rec_date":"23/07/2026","location":"مدينة غزة"},{"type":"مساعدة نقدية 200 شيكل","org":"الرحمة والإحسان","nom_date":"2026-07-20","rec_date":"2026-07-23","location":"عمارة جاد غرفة 401"}]},
-      "802950477":{"name":"اميرة مروان رفيق زيادة","family_size":"6","status":"أرملة","phone":"0595882781","area":"مدينة غزة","in_census":true,"benefits":[{"type":"مساعدة نقدية 200 شيكل","org":"كشف الحصر 2026","nom_date":"20/07/2026","rec_date":"23/07/2026","location":"مدينة غزة"},{"type":"مساعدة نقدية 200 شيكل","org":"الرحمة والإحسان","nom_date":"2026-07-20","rec_date":"2026-07-23","location":"عمارة جاد غرفة 401"}]},
-      "985177419":{"name":"جبر محسن محمد العجرمي","family_size":"6","status":"متزوج","phone":"0599494986","area":"مدينة غزة","in_census":true,"benefits":[{"type":"مساعدة نقدية 200 شيكل","org":"كشف الحصر 2026","nom_date":"20/07/2026","rec_date":"23/07/2026","location":"مدينة غزة"},{"type":"مساعدة نقدية 200 شيكل","org":"الرحمة والإحسان","nom_date":"2026-07-20","rec_date":"2026-07-23","location":"عمارة جاد غرفة 401"}]},
-      "804332278":{"name":"محمد زهير عبد الفتاح حلاوه","family_size":"4","status":"متزوج","phone":"0595596057","area":"دير البلح","in_census":true,"benefits":[{"type":"مساعدة نقدية 200 شيكل","org":"كشف الحصر 2026","nom_date":"20/07/2026","rec_date":"23/07/2026","location":"دير البلح"},{"type":"مساعدة نقدية 2026","org":"الرحمة والإحسان","nom_date":"2026-07-20","rec_date":"2026-07-23","location":"عمارة جاد غرفة 401"}]},
-      "400977989":{"name":"محمد نافز محمد الاشقر","family_size":"5","status":"متزوج","phone":"0592489798","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية 150 شيكل","org":"كشف الحصر 2026","nom_date":"19/08/2026","rec_date":"24/08/2026","location":"مدينة غزة"},{"type":"قسيمة شرائية 150 شيكل","org":"سلام","nom_date":"2026-08-19","rec_date":"2026-08-24","location":"مول نيستو في اول النصر"},{"type":"طرد خضار","org":"مبادر- خارجي","nom_date":"23-11-2026","rec_date":"23-11-2026","location":"مخيم العيون"},{"type":"قسيمة شرائية 120ش","org":"الكرم الخيري","nom_date":"28-9-2026","rec_date":"29-9-2026","location":"محلات أبو قمر الأمن العام"}]},
-      "911168250":{"name":"فريال محمد خليل حلاوه","family_size":"1","status":"أرمل","phone":"0599347471","area":"دير البلح","in_census":true,"benefits":[{"type":"مساعدة نقدية 200 شيكل للأرامل","org":"كشف الحصر 2026","nom_date":"22/07/2026","rec_date":"26/07/2026","location":"دير البلح"},{"type":"مساعدة نقدية 200 شيكل للأرامل","org":"سواعد الخير","nom_date":"2026-07-22","rec_date":"2026-07-26","location":"مخزن المحبة الصفطاوي"}]},
-      "802671024":{"name":"سعد أحمد عبد الحي ابو زايده","family_size":"6","status":"متزوج","phone":"0599052121","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي اجتهاد","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"مدينة غزة"},{"type":"طرد غذائي","org":"طرد غذائي اجتهاد","nom_date":"2026-08-23","rec_date":"2026-08-26","location":""}]},
-      "802886937":{"name":"عبداللطيف صابر عبداللطيف ظاهر","family_size":"6","status":"متزوج","phone":"802886937","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي اجتهاد","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"مدينة غزة"},{"type":"طرد غذائي","org":"طرد غذائي اجتهاد","nom_date":"2026-08-23","rec_date":"2026-08-26","location":""}]},
-      "921045241":{"name":"غسان ابراهيم حسين جراد","family_size":"5","status":"متزوج","phone":"0597206346","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي اجتهاد","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"مدينة غزة"},{"type":"طرد غذائي","org":"طرد غذائي اجتهاد","nom_date":"2026-08-23","rec_date":"2026-08-26","location":""}]},
-      "949865646":{"name":"فايز أحمد عوض حجازي","family_size":"5","status":"متزوج","phone":"599325376","area":"مدينة غزة","in_census":true,"benefits":[{"type":"طرد غذائي اجتهاد","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"مدينة غزة"},{"type":"طرد غذائي","org":"طرد غذائي اجتهاد","nom_date":"2026-08-23","rec_date":"2026-08-26","location":""}]},
-      "802538280":{"name":"حسن ابراهيم حسن لبد","family_size":"6","status":"متزوج","phone":"0599196441","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"مدينة غزة"},{"type":"حقيبة مدرسية+ قرطاسية بقيمة 100 شيكل","org":"الكرم الخيري","nom_date":"2026-09-20","rec_date":"2026-09-20","location":""},{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"الكرم الخيري","nom_date":"2026-08-11","rec_date":"2026-08-12","location":"سوبر ماركت أبو قمر"}]},
-      "800781940":{"name":"شادي شكري عواد أبو الحصين","family_size":"6","status":"متزوج","phone":"597851920","area":"شمال غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"شمال غزة"},{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"الكرم الخيري","nom_date":"2026-08-11","rec_date":"2026-08-12","location":"سوبر ماركت أبو قمر"}]},
-      "802163733":{"name":"عبدالقادر صلاح الدين علي أبو جلهوم","family_size":"6","status":"متزوج","phone":"599448914","area":"شمال غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"شمال غزة"},{"type":"مساعدة مالية 300 شيكل","org":"إغاثة المحلية","nom_date":"2026-11-13","rec_date":"2026-11-13","location":""},{"type":"8 علب لحمة قطع","org":"مؤسسة الخير","nom_date":"2026-11-07","rec_date":"2026-11-12","location":"مخزن عفانة النفق"},{"type":"100 دنيار","org":"المناصرة","nom_date":"2026-10-26","rec_date":"2026-10-26","location":""},{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"الكرم الخيري","nom_date":"2026-08-11","rec_date":"2026-08-12","location":"سوبر ماركت أبو قمر"}]},
-      "801929845":{"name":"محمد اكرم محمود زقول","family_size":"6","status":"متزوج","phone":"0598777166","area":"مدينة غزة","in_census":true,"benefits":[{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"كشف الحصر 2026","nom_date":"","rec_date":"","location":"مدينة غزة"},{"type":"قسيمة شرائية بقيمة 140 شيكل","org":"الكرم الخيري","nom_date":"2026-08-11","rec_date":"2026-08-12","location":"سوبر ماركت أبو قمر"}]}
+      "931514202":{"name":"رندة صالح يوسف ريحان","family_size":"7","status":"متزوج","phone":"0592478299","area":"دير البلح","in_census":true,"benefits":[{"type":"طرد صحي 46 دولار","org":"كشف الحصر 2026","nom_date":"23/07/2026","rec_date":"2026-02-08","location":"دير البلح"},{"type":"طرد صحي 46 دولار","org":"سلام","nom_date":"2026-07-23","rec_date":"2026-08-02","location":"النادي الأهلي الشيخ رضوان"}]}
     };
+
+    const selectedIds = new Set();
 
     function escapeHtml(value = "") {
       return String(value)
@@ -302,29 +360,206 @@
         .replace(/'/g, "&#39;");
     }
 
-    async function loadExternalData() {
-      if (!DATA_URL) return;
+    function getNominations() {
       try {
-        const res = await fetch(DATA_URL, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.records && typeof data.records === "object") {
-          Object.assign(RECORDS, data.records);
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch (_) { return []; }
+    }
+
+    function saveNominationsLocal(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      document.getElementById("totalNominated").textContent = list.length;
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+      if (name === "nominate") renderNomTable();
+      if (name === "saved") renderSavedTable();
+    }
+
+    function populateAreas() {
+      const sel = document.getElementById("fltArea");
+      const areas = [...new Set(Object.values(RECORDS).map(r => r.area).filter(Boolean))].sort();
+      sel.innerHTML = `<option value="">كل المناطق</option>` +
+        areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
+    }
+
+    function getFilteredEntries() {
+      const q = (document.getElementById("fltText").value || "").trim().toLowerCase();
+      const area = document.getElementById("fltArea").value;
+      const status = document.getElementById("fltStatus").value;
+      const minFam = document.getElementById("fltMinFamily").value;
+      const maxBen = document.getElementById("fltMaxBenefits").value;
+
+      return Object.entries(RECORDS).filter(([id, p]) => {
+        if (q && !id.includes(q) && !(p.name || "").toLowerCase().includes(q)) return false;
+        if (area && p.area !== area) return false;
+        if (status && !(p.status || "").includes(status)) return false;
+        if (minFam !== "" && Number(p.family_size || 0) < Number(minFam)) return false;
+        const benCount = Array.isArray(p.benefits) ? p.benefits.length : 0;
+        if (maxBen !== "" && benCount > Number(maxBen)) return false;
+        return true;
+      });
+    }
+
+    function renderNomTable() {
+      const tbody = document.getElementById("nomTableBody");
+      const entries = getFilteredEntries();
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="empty-msg">لا توجد نتائج مطابقة للفلاتر.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = entries.map(([id, p]) => {
+        const checked = selectedIds.has(id) ? "checked" : "";
+        const benCount = Array.isArray(p.benefits) ? p.benefits.length : 0;
+        return `
+          <tr>
+            <td><input type="checkbox" ${checked} onchange="toggleId('${escapeHtml(id)}', this.checked)" /></td>
+            <td>${escapeHtml(id)}</td>
+            <td>${escapeHtml(p.name)}</td>
+            <td>${escapeHtml(p.status || "-")}</td>
+            <td>${escapeHtml(p.family_size || "-")}</td>
+            <td>${escapeHtml(p.area || "-")}</td>
+            <td><span class="badge ${benCount === 0 ? 'badge-success' : 'badge-warn'}">${benCount}</span></td>
+          </tr>
+        `;
+      }).join("");
+      updateSelectedCount();
+    }
+
+    function toggleId(id, isChecked) {
+      if (isChecked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      updateSelectedCount();
+    }
+
+    function toggleSelectAll(flag) {
+      getFilteredEntries().forEach(([id]) => {
+        if (flag) selectedIds.add(id);
+        else selectedIds.delete(id);
+      });
+      renderNomTable();
+    }
+
+    function updateSelectedCount() {
+      document.getElementById("selectedCount").textContent = "المحدد: " + selectedIds.size;
+    }
+
+    function showToast(msg, ok = true) {
+      const el = document.getElementById("nomToast");
+      el.textContent = msg;
+      el.className = "toast " + (ok ? "ok" : "err");
+      setTimeout(() => { el.style.display = "none"; }, 4000);
+      el.style.display = "block";
+    }
+
+    async function submitNominations() {
+      if (!selectedIds.size) {
+        showToast("اختر اسماً واحداً على الأقل للترشيح.", false);
+        return;
+      }
+      const type = document.getElementById("nomType").value.trim();
+      const org = document.getElementById("nomOrg").value.trim() || "لجنة الإغاثة";
+      const date = document.getElementById("nomDate").value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById("nomNote").value.trim();
+
+      if (!type) {
+        showToast("يرجى إدخال نوع المساعدة.", false);
+        return;
+      }
+
+      const newItems = [...selectedIds].map(id => {
+        const p = RECORDS[id] || {};
+        return {
+          id,
+          name: p.name || "",
+          phone: p.phone || "",
+          area: p.area || "",
+          type,
+          org,
+          date,
+          note
+        };
+      });
+
+      const current = getNominations();
+      saveNominationsLocal([...newItems, ...current]);
+
+      if (APPS_SCRIPT_URL) {
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items: newItems })
+          });
+          showToast(`تم حفظ ${newItems.length} ترشيح محلياً وإرسالها إلى Google Sheets.`);
+        } catch (_) {
+          showToast(`تم الحفظ محلياً (${newItems.length}) لكن تعذّر الإرسال إلى Google Sheets.`, false);
         }
-        if (data.totalCensus) {
-          document.getElementById("totalCensus").textContent = data.totalCensus;
-        }
-        if (data.totalBenefits) {
-          document.getElementById("totalBenefits").textContent = data.totalBenefits;
-        }
-      } catch (_) {}
+      } else {
+        showToast(`تم حفظ ${newItems.length} ترشيح في سجل الموقع المحلي بنجاح.`);
+      }
+
+      selectedIds.clear();
+      renderNomTable();
+    }
+
+    function renderSavedTable() {
+      const list = getNominations();
+      const tbody = document.getElementById("savedTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="empty-msg">لا توجد ترشيحات محفوظة بعد.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(item.id)}</td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.phone || "-")}</td>
+          <td>${escapeHtml(item.type)}</td>
+          <td>${escapeHtml(item.org)}</td>
+          <td>${escapeHtml(item.date)}</td>
+          <td>${escapeHtml(item.note || "-")}</td>
+          <td><button class="btn-secondary btn-danger" type="button" onclick="deleteNom(${idx})">حذف</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function deleteNom(idx) {
+      const list = getNominations();
+      list.splice(idx, 1);
+      saveNominationsLocal(list);
+      renderSavedTable();
+    }
+
+    function clearNominations() {
+      if (!confirm("هل أنت متأكد من مسح جميع الترشيحات المحلية؟")) return;
+      saveNominationsLocal([]);
+      renderSavedTable();
+    }
+
+    function exportCSV() {
+      const list = getNominations();
+      if (!list.length) return alert("لا توجد ترشيحات لتصديرها.");
+      const header = ["الهوية", "الاسم", "الجوال", "المنطقة", "نوع المساعدة", "الجهة", "التاريخ", "ملاحظة"];
+      const rows = list.map(i => [i.id, i.name, i.phone, i.area, i.type, i.org, i.date, i.note]);
+      const csv = "\uFEFF" + [header, ...rows].map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ترشيحات_المساعدات_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
     }
 
     function searchById() {
       const input = document.getElementById("idInput");
       const box = document.getElementById("resultBox");
       const id = input.value.trim().replace(/\s+/g, "");
-
       box.style.display = "block";
 
       if (!id) {
@@ -341,9 +576,7 @@
               <div class="person-meta">لم يتم العثور على سجل مطابق في النسخة الحالية</div>
             </div>
             <span class="badge badge-danger">غير موجود</span>
-          </div>
-          <div class="empty-msg">تأكد من الرقم، أو راجع اللجنة إذا تم إضافة الكشف مؤخراً.</div>
-        `;
+          </div>`;
         return;
       }
 
@@ -357,13 +590,8 @@
               <td>${escapeHtml(b.nom_date || "-")}</td>
               <td>${escapeHtml(b.rec_date || "-")}</td>
               <td>${escapeHtml(b.location || "-")}</td>
-            </tr>
-          `).join("")
+            </tr>`).join("")
         : `<tr><td colspan="6" class="empty-msg">لا توجد مساعدات مسجلة لهذا الشخص.</td></tr>`;
-
-      const statusBadge = person.in_census
-        ? `<span class="badge badge-success">ضمن الحصر (${benefits.length} سجل)</span>`
-        : `<span class="badge badge-warn">خارج الحصر</span>`;
 
       box.innerHTML = `
         <div class="person-header">
@@ -373,11 +601,9 @@
               الهوية: ${escapeHtml(id)} · الحالة: ${escapeHtml(person.status || "-")} · الأفراد: ${escapeHtml(person.family_size || "-")} · الجوال: ${escapeHtml(person.phone || "-")} · المنطقة: ${escapeHtml(person.area || "-")}
             </div>
           </div>
-          <div class="actions">
-            ${statusBadge}
-            <button class="btn-secondary" type="button" onclick="copyResult('${escapeHtml(id)}')">نسخ</button>
-            <button class="btn-secondary" type="button" onclick="window.print()">طباعة</button>
-          </div>
+          <span class="badge ${person.in_census ? 'badge-success' : 'badge-warn'}">
+            ${person.in_census ? `ضمن الحصر (${benefits.length} سجل)` : "خارج الحصر"}
+          </span>
         </div>
         <div class="table-wrap">
           <table>
@@ -393,27 +619,16 @@
             </thead>
             <tbody>${rows}</tbody>
           </table>
-        </div>
-      `;
-    }
-
-    function copyResult(id) {
-      const person = RECORDS[id];
-      if (!person) return;
-      const lines = [
-        `الاسم: ${person.name}`,
-        `الهوية: ${id}`,
-        `المنطقة: ${person.area || "-"}`,
-        `عدد المساعدات: ${(person.benefits || []).length}`
-      ];
-      navigator.clipboard?.writeText(lines.join("\n"));
+        </div>`;
     }
 
     document.getElementById("idInput").addEventListener("keydown", (e) => {
       if (e.key === "Enter") searchById();
     });
 
-    loadExternalData();
+    document.getElementById("nomDate").value = new Date().toISOString().slice(0, 10);
+    saveNominationsLocal(getNominations());
+    populateAreas();
   </script>
 </body>
 </html>
